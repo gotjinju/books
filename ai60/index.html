@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엄마표 AI 60포인트 · 프롬프트 자료실</title>
+<meta name="description" content="『어차피 엄마, 이거 AI한테 물어봐도 돼?』에 나온 프롬프트를 파트별로 모았어요. 눌러서 보고, 복사해서 바로 쓰세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:'Gmarket';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Gmarket';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:500;font-display:swap}
+:root{
+  --pink:#f6d3cf; --pink-2:#fbe6e3; --pink-3:#fdf3f1;
+  --frame:#e9939c; --red:#db4b62; --red-d:#b8364c;
+  --ink:#2b2321; --ink-2:#6d5d58; --line:#efd7d2; --white:#fffdfb;
+  --wood:#c99a6b; --navy:#2f3f63;
+  --shadow:0 14px 40px rgba(122,52,52,.12);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink-3);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.g{font-family:Gmarket,"Pretendard Variable",sans-serif}
+img{display:block;max-width:100%}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 4vw;min-height:64px;background:rgba(253,243,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:15px}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;font-family:Gmarket;font-size:17px;padding-top:3px}
+.top nav{display:flex;gap:4px}
+.top nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:999px}
+.top nav a:hover{background:var(--pink-2);color:var(--ink)}
+
+
+/* 도구 바로가기 */
+.tools{background:var(--white);border-bottom:1px solid var(--line)}
+.tools-in{max-width:1380px;margin:0 auto;padding:10px 4vw;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tools-in::-webkit-scrollbar{display:none}
+.tools .lab{flex:none;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-right:2px}
+.tools .sep{flex:none;width:1px;height:22px;background:var(--line);margin:0 6px}
+.tool{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:4px 13px 4px 4px;font-size:14px;font-weight:700;background:#fff;transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--frame);transform:translateY(-1px)}
+.tool i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.tool small{font-size:11.5px;color:var(--ink-2);font-weight:600}
+/* 책 구매 */
+.buy{margin-top:24px;background:var(--white);border:2px solid var(--frame);border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:560px}
+.buy b{font-size:14px;margin-right:4px}
+.buy b span{display:inline-block;background:var(--red);color:#fff;font-size:11.5px;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.buy a{text-decoration:none;font-size:14px;font-weight:800;border-radius:12px;padding:8px 14px;background:var(--pink-2);color:var(--red-d)}
+.buy a:hover{background:var(--red);color:#fff}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 4vw 40px;max-width:1380px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--red);background:var(--pink-2);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-family:Gmarket;font-weight:700;font-size:clamp(34px,5.2vw,62px);line-height:1.18;margin:0 0 18px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:17px;color:var(--ink-2);margin:0 0 26px;max-width:32em}
+.how{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.how li{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;font-size:14px;font-weight:600}
+.how li b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px}
+.hero-art{position:relative}
+.hero-art .scene{border-radius:28px;border:3px solid var(--frame);background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.hero-art .scene img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.stats{position:absolute;left:-22px;bottom:-26px;display:flex;gap:10px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);text-align:center;min-width:92px}
+.stat strong{display:block;font-family:Gmarket;font-size:28px;line-height:1.1;color:var(--red);padding-top:4px}
+.stat span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+
+/* 찾기 막대 */
+.finder{position:sticky;top:64px;z-index:20;background:rgba(253,243,241,.95);backdrop-filter:blur(10px);border-block:1px solid var(--line);padding:12px 4vw}
+.finder-in{max-width:1380px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.row1{display:flex;gap:10px;align-items:center}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:0 16px}
+.search:focus-within{border-color:var(--red)}
+.search input{flex:1;border:0;background:none;outline:none;padding:11px 0;font-size:16px}
+.who{display:flex;background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.who button{border:0;background:none;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.who button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:4px 14px 4px 5px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.all{padding-left:14px}
+.chip img{width:30px;height:30px;object-fit:contain}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip .n{font-size:12px;opacity:.7;font-weight:700}
+
+/* 갤러리 */
+.board-wrap{max-width:1280px;margin:0 auto;padding:10px 4vw 40px}
+.tabs{display:flex;gap:6px}
+.tabs button{border:0;border-radius:999px;background:var(--pink-2);padding:7px 16px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink-2);white-space:nowrap}
+.tabs button:hover{background:var(--pink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.sec{scroll-margin-top:215px;margin-top:34px}
+.door{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center;gap:20px;background:var(--pink);border-radius:30px;padding:10px}
+.door-txt{background:var(--white);border:3px solid var(--frame);border-radius:24px;padding:24px 28px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.door .part{font-family:Gmarket;font-weight:700;font-size:13px;letter-spacing:.08em}
+.door .num{font-family:Gmarket;font-weight:700;font-size:52px;line-height:1;color:var(--red);margin:2px 0 8px}
+.door h2{font-family:Gmarket;font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.3;margin:0 0 8px}
+.door p{font-size:15px;color:var(--ink-2);margin:0}
+.door .count{display:inline-block;margin-top:12px;align-self:flex-start;background:var(--pink-2);color:var(--red-d);font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+.door img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:22px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--white);border-radius:22px;padding:16px 18px 14px;cursor:pointer;box-shadow:0 2px 0 rgba(160,80,80,.06);transition:transform .15s,box-shadow .15s,border-color .15s;height:100%}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(160,80,80,.14);border-color:var(--frame)}
+.card:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.card-top img{width:64px;height:64px;object-fit:contain;margin:-6px -6px 0 0}
+.card .meta{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-2);font-weight:700;flex-wrap:wrap}
+.pt{color:var(--red);font-family:Gmarket;font-size:15px;padding-top:2px}
+.src{background:var(--pink-3);border-radius:6px;padding:1px 7px;font-weight:600}
+.badge{border-radius:6px;padding:1px 7px;font-weight:700}
+.badge.kid{background:#e7f0ff;color:#2f5aa8}
+.badge.pc{background:#fff2d9;color:#9a6512}
+.card h3{font-size:17px;line-height:1.4;margin:0 0 14px;font-weight:800;flex:1}
+.card .pv{font-size:14px;line-height:1.6;color:var(--ink-2);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.card .foot .go{color:var(--red)}
+.empty{grid-column:1/-1;background:rgba(255,255,255,.6);border:1.5px dashed var(--frame);border-radius:18px;padding:18px;text-align:center;font-size:14px;color:var(--ink-2)}
+mark{background:#ffe48a;color:inherit;border-radius:3px;padding:0 1px}
+
+/* 위인 공식 */
+.band{max-width:1380px;margin:0 auto 60px;padding:0 4vw}
+.formula{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center;background:var(--white);border:3px solid var(--frame);border-radius:28px;padding:26px 30px}
+.formula img{width:160px}
+.formula h2{font-family:Gmarket;font-size:24px;margin:0 0 6px}
+.formula p{margin:0 0 12px;color:var(--ink-2)}
+.formula blockquote{margin:0 0 12px;background:var(--pink-3);border-radius:16px;padding:14px 18px;font-size:15.5px}
+.formula blockquote b{color:var(--red)}
+
+/* 자세히 보기 */
+dialog{border:0;padding:0;border-radius:28px;width:min(640px,94vw);max-height:90vh;background:var(--white);color:var(--ink);box-shadow:0 30px 80px rgba(60,20,20,.35)}
+dialog::backdrop{background:rgba(60,30,30,.45);backdrop-filter:blur(3px)}
+.sheet{display:flex;flex-direction:column;max-height:90vh}
+.sheet-head{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:22px 22px 14px;background:var(--pink-2)}
+.sheet-head img{width:76px;height:76px;object-fit:contain}
+.sheet-head .meta{font-size:13px;font-weight:700;color:var(--ink-2);display:flex;gap:6px;flex-wrap:wrap}
+.sheet-head h3{font-family:Gmarket;font-size:21px;line-height:1.35;margin:4px 0 0}
+.x{border:0;background:var(--white);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;align-self:start}
+.sheet-body{padding:18px 22px;overflow:auto}
+.info{display:grid;gap:8px;margin-bottom:14px}
+.info div{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.info dt{flex:none;font-weight:800;color:var(--red-d);min-width:58px;margin:0}
+.info dd{margin:0;color:var(--ink-2)}
+.prompt{position:relative;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 20px 18px;font-size:16px;line-height:1.75;white-space:pre-wrap}
+.prompt::before{content:"이렇게 입력해 보세요";position:absolute;top:-11px;left:16px;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+.blank{background:#fff1b8;border-bottom:2px solid #e7b400;padding:0 3px;border-radius:3px}
+.tip{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink-2);margin-top:12px}
+.tip img{width:40px;height:40px}
+.sheet-foot{display:flex;gap:10px;padding:14px 22px 22px}
+.copy{flex:1;border:0;background:var(--red);color:#fff;font-weight:800;font-size:16px;border-radius:16px;padding:15px;cursor:pointer}
+.copy:hover{background:var(--red-d)}
+.copy.done{background:var(--navy)}
+.nav-btn{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:0 16px;font-weight:700;cursor:pointer}
+
+footer{text-align:center;font-size:13px;color:var(--ink-2);padding:30px 4vw 50px;border-top:1px solid var(--line)}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;padding-top:34px}
+  .stats{left:12px;bottom:-22px}
+  .top nav{display:none}
+}
+@media (max-width:820px){
+  .row1{flex-wrap:wrap}
+  .who{width:100%;justify-content:space-between}
+  .who button{flex:1}
+  .tabs button{flex:1;padding:8px 4px}
+  .door{grid-template-columns:1fr;padding:8px}
+  .door img{order:-1;aspect-ratio:2/1}
+  .sec{scroll-margin-top:300px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px 12px 10px}
+  .card h3{font-size:15px}
+  .card-top img{width:48px;height:48px}
+  .card .foot .go{display:none}
+  .formula{grid-template-columns:1fr;text-align:left}
+  .formula img{width:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><span class="brand-mark">60</span><span>엄마표 AI 프롬프트 자료실</span></a>
+  <nav aria-label="바로 가기">
+    <a href="#board">파트별 보기</a>
+    <a href="#formula">위인 바꾸기 공식</a>
+  </nav>
+</header>
+<div class="tools" aria-label="책에 나오는 AI 바로가기">
+  <div class="tools-in">
+    <span class="lab">AI 바로가기</span>
+    <a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><i style="background:#10a37f">G</i>챗GPT</a>
+    <a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><i style="background:#4b7bec">✦</i>제미나이</a>
+    <a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><i style="background:#d97757">C</i>클로드</a>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="lab">엄마 에이전트</span>
+    <a class="tool" href="https://www.pickle.com/ko" target="_blank" rel="noopener"><i style="background:#5aa43a">P</i>피클 <small>일정·장보기</small></a>
+    <a class="tool" href="https://ai.meta.com/muse/" target="_blank" rel="noopener"><i style="background:#0866ff">M</i>뮤즈 <small>인스타·스레드</small></a>
+    <a class="tool" href="https://bird.naver.com" target="_blank" rel="noopener"><i style="background:#03c75a">B</i>버드 <small>네이버 블로그</small></a>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div>
+    <span class="eyebrow">『어차피 엄마, 이거 AI한테 물어봐도 돼?』 독자 자료실</span>
+    <h1>책을 덮고도,<br><em>오늘 저녁 바로.</em></h1>
+    <p class="lead">책에 나온 프롬프트를 파트별 갤러리로 모았어요. 카드를 누르면 전체 문장이 열리고, 버튼 하나로 복사돼요.</p>
+    <ol class="how">
+      <li><b>1</b>파트에서 고르고</li>
+      <li><b>2</b>눌러서 확인하고</li>
+      <li><b>3</b>빈칸만 채워 복사</li>
+    </ol>
+    <div class="buy">
+      <b><span>예약판매</span>책 구매하기</b>
+      <a href="http://product.kyobobook.co.kr/detail/S000222301484" target="_blank" rel="noopener">교보문고</a>
+      <a href="https://m.yes24.com/goods/detail/208037674" target="_blank" rel="noopener">예스24</a>
+      <a href="https://aladin.kr/p/q3QM0" target="_blank" rel="noopener">알라딘</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="scene"><img src="img/P2.webp" alt="엄마와 아이가 식탁에 나란히 앉아 태블릿을 보는 미니어처 부엌"></div>
+    <div class="stats">
+      <div class="stat"><strong id="sTotal">0</strong><span>프롬프트</span></div>
+      <div class="stat"><strong>3</strong><span>파트</span></div>
+      <div class="stat"><strong>60</strong><span>포인트</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="finder" id="board">
+  <div class="finder-in">
+    <div class="row1">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="예: 반찬, 독후감, 34, 세종대왕" aria-label="프롬프트 검색"></label>
+      <div class="who" role="group" aria-label="어디에 실린 프롬프트">
+        <button data-src="전체" aria-pressed="true">전체</button>
+        <button data-src="본문">본문 따라하기</button>
+        <button data-src="부록">부록 40선</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" aria-label="기능으로 거르기"></div>
+    <div class="tabs" id="tabs" aria-label="파트로 이동"></div>
+  </div>
+</div>
+
+<main class="board-wrap">
+  <div class="board" id="boardEl"></div>
+</main>
+
+<section class="band" id="formula">
+  <div class="formula">
+    <img src="img/saytokid.webp" alt="">
+    <div>
+      <h2>아이가 좋아하는 위인으로 바꾸는 공식</h2>
+      <p>부록 4의 빈칸 세 개만 갈아 끼우면 어떤 위인과도 대화할 수 있어요.</p>
+      <blockquote id="formulaText">“<b>[위인 이름]</b>을 소재로 역할놀이를 해줘. <b>[참고할 태도 한 줄]</b>을 바탕으로 <b>[현재 질문]</b>에 답해줘. 실제 발언이 아니라 상상 대화라고 밝혀줘. 확인된 사실과 상상을 구분하고, 인용과 출처를 지어내지 마. 어린이가 이해할 말로 두세 문장씩 답해줘.”</blockquote>
+      <button class="copy" id="copyFormula" style="flex:none;padding:12px 22px">공식 복사</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  ＿＿ 빈칸에는 이번에 필요한 조건만 넣고, 아이의 실제 이름·학교·연락처는 넣지 마세요.<br>
+  서비스 화면과 이용 조건은 바뀔 수 있어요. 시작 전에 공식 안내를 함께 확인하세요.<br><br>
+  © 송진주(갓진주) · 『어차피 엄마, 이거 AI한테 물어봐도 돼?』 디지털북스<br>
+  <a href="http://product.kyobobook.co.kr/detail/S000222301484" target="_blank" rel="noopener">교보문고</a> · <a href="https://m.yes24.com/goods/detail/208037674" target="_blank" rel="noopener">예스24</a> · <a href="https://aladin.kr/p/q3QM0" target="_blank" rel="noopener">알라딘</a>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <img id="dImg" alt="">
+      <div><div class="meta" id="dMeta"></div><h3 id="dTitle"></h3></div>
+      <button class="x" id="dClose" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body">
+      <dl class="info" id="dInfo"></dl>
+      <div class="prompt" id="dPrompt"></div>
+      <div class="tip"><img src="img/fence.webp" alt=""><span>＿＿ 빈칸은 우리 집 상황으로 바꿔 쓰세요. 실제 이름·학교·얼굴 사진은 넣지 않아요.</span></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="nav-btn" id="dPrev" aria-label="이전 프롬프트">‹</button>
+      <button class="copy" id="dCopy">프롬프트 복사</button>
+      <button class="nav-btn" id="dNext" aria-label="다음 프롬프트">›</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const PARTS={1:'PART 1 · 아이 몰래, 엄마 먼저',2:'PART 2 · 오늘 저녁, 아이 옆에 앉아서',3:'PART 3 · 이제 운전대는 아이에게'};
+const TITLES={2:'AI는 프로메테우스의 불이에요',6:'AI의 똑똑한 거짓말',9:'올리기 전에 딱 3초만',11:'다섯 살과 열 살은 달라요',13:'저녁 반찬부터 물어보세요',14:'말 걸듯이 물어보면 돼요',15:'가정통신문에서 챙길 일을 먼저 찾습니다',17:'화가 치밀 때는 소크라테스',18:'조급해질 때는 논어',19:'공부 습관이 걱정될 때는 정약용',20:'옆집 엄마가 물어도 안 흔들리는 한 문장',21:'미루고 싶은 그 대화, AI랑 먼저 연습해요',22:'“알려주지 말고 물어봐 줘”',23:'“왜?”가 백 번이어도 안 지치는 상대',24:'“세종대왕님, 왜 한글을 만드셨어요?”',25:'“짜증나!” 말고 다른 말 찾기',26:'오늘 밤 주인공은 너야',27:'[국어] “독후감 뭐라고 써?” 하고 울 때',28:'[영어] 단어장 말고 공룡으로 배우는 영어',29:'[수학] “답 좀 알려주면 안 돼?”라고 할 때',30:'[과학] “이건 왜 그래?”를 실험으로',31:'[사회] 뉴스를 아이 눈높이로 옮기는 일',33:'게임 하지 말고 만들자',34:'우리 아이 이야기가 진짜 책이 됐어요',35:'우리 가족 노래가 생겼어요',36:'네 컷이면 웹툰 작가',37:'“감독님, 오늘은 뭐 찍어요?”',38:'교과서가 라디오처럼 말을 해요',39:'금요일 밤은 가족 퀴즈쇼',40:'할머니한테 링크 보내드리자',41:'“엄마, 돈은 어디서 와?”',42:'용돈 회의 합시다',44:'“로봇도 마음이 있어?”',47:'믿기 전에 세 번 물어보는 아이',48:'“이제 네가 물어봐”',49:'손끝이 붓이 되는 첫 번째 앱',50:'처음부터 끝까지 내가 만든 책',51:'발표 전날 밤, 떨리지 않는 법',52:'보는 아이에서 만드는 아이로',53:'만든 걸 모아두면 생기는 일',54:'배우는 법을 배운 아이는 뭐든 배워요',55:'좋은 걸 알아보는 눈은 안 뺏겨요',59:'우리 아이는 뭘 좋아할까, 진짜로',60:'아이는 배, 엄마는 등대'};
+const B='본문', A='부록';
+// s: 출처, p: 포인트, pg: 책 쪽, h: 제목, tool: 도구, set: 실습 설정, how: 입력 방법, t: 프롬프트
+const D=[
+{s:B,p:2,pg:23,h:'AI와 대화 시작: 신화 설명하기 (엄마가 읽어주는 활동)',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'아홉 살 아이에게 들려줄 프로메테우스 이야기를 3분 분량으로 써줘. 무서운 형벌 묘사는 빼고, 불을 얻은 사람들이 무엇을 할 수 있게 됐는지 보여줘. 이것은 신화를 쉽게 풀어쓴 이야기라고 밝혀줘.'},
+{s:B,p:6,pg:39,h:'헷갈리는 사실에 대해서 확인해보기',tool:'챗GPT',set:'챗GPT Chat · 현재 모델 유지',t:'방금 알려준 내용 중에 네가 확실하지 않은 부분이 있으면 솔직하게 알려줘. 지어낸 것 같은 부분이 있다면 그것도 말해줘. 초등학생 아이에게 알려줄 내용이라서, 틀린 답보다 ‘모르겠다’는 답이 훨씬 좋아.'},
+{s:B,p:13,pg:76,h:'음성 대화 시작하기',tool:'챗GPT',set:'챗GPT Chat의 Voice · 음성 기능 기본 설정',how:'설거지하면서, 말로 하면 어떨까요?',t:'지금 냉장고에 두부 반 모, 애호박 하나, 달걀 네 개, 어묵 조금 있어. 아홉 살이랑 다섯 살 애들 저녁인데 매운 건 안 되고, 나는 요리에 20분 이상 못 써. 이걸로 만들 수 있는 저녁 두 가지만 추천해줘. 아, 어제 국 먹었으니까 국 말고.'},
+{s:B,p:14,pg:78,h:'초등학생 아이의 편식 해결법 찾아보기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'아이는 아홉 살이고 공룡을 좋아해. 초록 채소는 낯설어해. 오늘 저녁에 아이가 원할 때만 해볼 수 있는 채소 놀이를 세 가지 제안해줘. 먹기를 강요하거나 보상으로 유도하는 방법은 빼줘.'},
+{s:B,p:15,pg:82,h:'[자료 넣고 묻기]로 ‘이번 주 가족 준비표’ 만들기',tool:'챗GPT',set:'챗GPT Work · 현재 기본 모델 · 낮은 생각 깊이',how:'챗GPT에서 [Work] 선택 후',t:'첨부한 가상 안내문 두 개만 사용해 ‘이번 주 가족 준비표’를 A4 한 장짜리 PDF와 수정 가능한 문서 파일로 만들어줘. 신청 마감 순서로 할 일을 정리하고, 행사 날짜·시간·준비물·비용을 빠짐없이 넣어줘. 납부 방법과 기한, 우천 일정, 동생 동반·주차처럼 원문에 없는 내용은 추측하지 말고 ‘확인 필요’로 따로 묶어줘. 각 항목에 근거 안내문 A 또는 B를 표시해. 표와 체크칸을 써서 인쇄하기 편하게 만들고 파일을 열어 글자 잘림도 확인해. 외부 검색·메모리·라이브러리·연결된 앱은 사용하지 말고, 메시지 발송이나 일정 등록은 하지 마. 답변은 평어로 짧게 써줘.'},
+{s:B,p:17,pg:92,h:'가상의 소크라테스와 함께 하는 마음 다스리기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'소크라테스의 문답법을 참고한 상상 대화를 해줘. 실제 소크라테스의 말처럼 인용하지 마. 아이가 알림장을 숨긴 걸 알고 내가 소리를 질렀어. 충고나 훈계 대신 내가 놓친 생각을 점검할 질문을 한 번에 하나만 해줘. 세 번 주고받은 뒤에는 대화를 끝내줘.'},
+{s:B,p:18,pg:95,h:'공자 선생님께 교육 방법 묻기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'『논어』의 과유불급이라는 생각을 참고해 내 상황을 돌아볼 짧은 글을 써줘. 다른 아이와 비교하다가 우리 아이에게 공부를 재촉했어. 공자의 실제 발언처럼 새 문장을 지어내지 말고, 지금 상황에 적용한 해석임을 밝혀줘. 내가 아이에게 할 말을 대신 정하지는 마.'},
+{s:B,p:19,pg:98,h:'정약용 선생님께 상상 편지 받기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'정약용이 아들들에게 보낸 편지의 독서와 배움에 대한 태도를 참고해, 아홉 살 아이에게 보내는 상상의 편지를 써줘. 실제 편지의 인용은 하지 마. 오래 앉아 있기를 어려워하는 아이를 나무라지 않고 작은 읽기 습관을 응원하는 내용으로, 쉬운 말 여덟 문장 안에 써줘.'},
+{s:B,p:21,pg:106,h:'아이 질문에 답하는 리허설',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'부모가 대답을 연습할 가상의 아이 역할을 해줘. 첫 질문은 ‘아기는 어떻게 생겨?’야. 내가 답하면 짧은 후속 질문 하나만 해줘. 두 번 주고받고 끝내줘. 실제 아이의 반응을 예측하거나 내 양육을 평가하지 마.'},
+{s:B,p:22,pg:112,h:'스스로 풀이하다 막힌 아이를 위한 힌트',tool:'제미나이',set:'제미나이 · 가이드 학습',t:'아홉 살 아이의 질문을 보호자인 내가 전달할게. 이번에는 답을 바로 말하지 말고, 아이가 막힌 지점을 설명하면 다음 단계의 힌트를 하나만 줘. 아이가 답을 원하거나 지쳐 하면 계속 되묻지 말고 쉬운 설명으로 마무리해줘. 한 번에 두세 문장만 말해줘.'},
+{s:B,p:24,pg:120,h:'역사 속 세종대왕님을 모셔와 인터뷰하기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'세종대왕을 소재로 역사 역할놀이를 해줘. 여덟 살 어린이 기자의 질문은 보호자인 내가 전달할게. 처음에 실제 세종의 말이 아니라 기록을 참고한 상상 대화라고 밝혀줘. 확인된 사실과 상상을 구분하고, 기록으로 확인할 수 없는 말은 만들지 마. 답은 쉬운 말 두세 문장으로 해줘.'},
+{s:B,p:25,pg:124,h:'감정에 이름을 붙이는 아티팩트 만들기',tool:'클로드',set:'클로드 Chat의 아티팩트 · 기본 모델 유지',t:'표정과 상황으로 감정 단어를 탐색하는 작은 웹앱을 아티팩트로 만들어줘. 가상 캐릭터의 웃는 얼굴·눈물 난 얼굴·굳은 얼굴을 직접 그려줘. 한 화면에 표정 하나와 기쁨·서운함·걱정·당황·다른 마음·잘 모르겠어 버튼을 보여줘. 고른 뒤 ‘상황 열기’를 누르면 짧은 상황이 나오게 해줘. ‘다른 상황’ 버튼으로 같은 표정의 다른 맥락을 보여줘. 감정에 정답이나 점수를 매기지 마. 선택은 언제든 바꿀 수 있게 하고 세 장면 뒤에는 끝내기와 다시 시작을 보여줘. 큰 글씨와 버튼을 써줘. 실제 사진·카메라·로그인·외부 전송·선택 기록 저장은 쓰지 마.'},
+{s:B,p:26,pg:127,h:'잠자리가 즐거워지는 그림책 만들기 ①',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'가명인 일곱 살 서연이와 네 살 준이가 주인공인 잠자리 동화를 써줘. 아이가 정한 배경은 아이스크림 행성이고, 둘이 녹는 다리를 건너 집에 돌아오는 이야기야. 무섭지 않게 3분 분량으로 쓰고, 마지막 선택 직전에서 읽기를 아이에게 한 번 결말을 어떻게 할지 물어봐줘. 아이가 결말을 들려주게 할 거야.'},
+{s:B,p:26,pg:128,h:'잠자리가 즐거워지는 그림책 만들기 ②',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'Storybook의 글자를 자동으로 읽어 줄 수 있도록 [읽어주기]와 중간에 읽어주는 걸 멈추는 [일시중지] 버튼도 생성해줘.'},
+{s:B,p:27,pg:133,h:'아이와 대화로 만들어가는 독후감',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'아이와 책 이야기를 나누다가 이 부분에서 말이 멈췄어. 아이가 한 말은 ‘＿＿’야. 독후감을 대신 쓰거나 아이 말을 고치지 말고, 이 장면을 구체적으로 떠올릴 질문 하나만 제안해줘.'},
+{s:B,p:28,pg:136,h:'공룡 친구와 재밌게 영어 단어 배우기',tool:'챗GPT',set:'챗GPT Chat의 Voice · 음성 기능 기본 설정',t:'아이는 일곱 살이고 공룡을 좋아해. 보호자인 내가 아이 말을 전달하고 함께 따라 할게. 공룡이 등장하는 아주 쉬운 영어 문장을 하나 말하고 우리말 뜻을 덧붙여줘. 한 번에 한 문장씩 연습하고, 어려워하면 더 짧게 바꿔줘. 실제 친구라고 소개하지 마.'},
+{s:B,p:29,pg:140,h:'지치지 않고 이해할 때까지 설명해주는 AI 수학 선생님',tool:'챗GPT',set:'챗GPT Chat · 중간(Medium)',t:'초등 저학년 아이가 수학 문제를 풀고 있어. 보호자인 내가 문제와 아이의 시도를 전달할게. 답과 전체 풀이를 먼저 말하지 마. 어디까지 해봤는지 확인한 다음, 다음 단계의 힌트 하나만 줘. 같은 질문을 반복하며 오래 붙잡지 말고 아이가 원하면 쉬운 설명으로 마무리해줘.'},
+{s:B,p:30,pg:145,h:'과학 실험 설계 짝꿍 만들기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'일곱 살 아이와 개미의 이동을 관찰하려고 해. 집 주변에서 할 수 있고 개미를 만지거나 해치지 않는 관찰 방법 하나를 알려줘. 먹이를 놓거나 개미집을 건드리는 방법은 빼줘. 준비물과 기록할 것만 짧게 정리해줘.'},
+{s:B,p:31,pg:148,h:'친절한 뉴스 통역사 만들기 ①',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'여덟 살 아이가 물가를 ‘물 값’이라고 생각하고 있어. 떡볶이 재료와 가격을 예로 들어 물가의 뜻을 세 문장 안으로 설명해줘. 실제 가격이나 통계는 지어내지 마. 아이가 겁먹을 수 있으니 무서운 이야기는 빼줘.'},
+{s:B,p:31,pg:149,h:'친절한 뉴스 통역사 만들기 ②',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'아이가 무서워할 수 있는 내용에는 세상엔 그 문제를 해결하려고 일하는 사람들이 아주 많다는 내용의 답변도 넣어줘.'},
+{s:B,p:33,pg:163,h:'코덱스로 게임 만들기',tool:'Codex',set:'챗GPT Codex · 현재 기본 모델 · 기본 깊이',t:'아이와 정한 규칙으로 사과 받기 게임을 만들어줘. 빨간 사과를 받으면 1점, 갈색 사과를 받으면 1점이 깎여. 좌우 방향키와 화면의 큰 버튼으로 바구니를 움직이게 해줘. 30초 뒤에 끝나고 다시 시작할 수 있게 해줘. 처음에는 천천히 떨어지게 하고, 광고·로그인·개인정보 입력 없이 필요한 웹앱 파일을 만들고 내 컴퓨터에서 실행해줘.'},
+{s:B,p:34,pg:167,h:'아이의 이야기로 그림책 만들기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',t:'아이가 지은 이야기를 붙일게. ‘＿＿’ 이 내용을 바꾸지 말고 여섯 장면으로 나눠줘. 새로운 사건이나 결말은 추가하지 마. 장면별 그림 구상은 아이가 정할 거야. 그림을 만들 때는 우리가 고른 장면 설명을 따로 줄게.'},
+{s:B,p:35,pg:171,h:'우리 가족 노래 만들기',tool:'제미나이',set:'제미나이 음악 만들기 · 해당 기능의 기본 설정',how:'제미나이의 [음악 만들기] 선택 후',t:'우리 가족이 블록을 치울 때 부를 짧은 한국어 정리 송을 만들어줘. 밝은 어쿠스틱 팝에 손뼉 리듬과 따라 부르기 쉬운 후렴을 넣어줘. 가사는 ‘블록 치우기가 제일 귀찮아 / 하나 둘 상자 속에 쏙 / 다 치우면 바닥이 시원해 / 우리 발이 쿵쿵 춤을 춰’를 그대로 써줘. 특정 가수의 목소리나 기존 노래를 흉내 내지 마.'},
+{s:B,p:36,pg:176,h:'네 컷 만화 만들기',tool:'챗GPT',set:'챗GPT Chat · 이미지 만들기 → 마크업 · 기본 설정',t:'아이와 정한 네 컷 만화를 그려줘. 주인공은 작은 팔과 다리가 달린 초록 오이야. 1컷: 오이가 급식 식판에 누워 있어. 2컷: 아이 손이 오이를 식판 끝으로 살짝 밀어. 3컷: 오이가 벌떡 일어나 팔짱을 껴. 4컷: 오이가 고개를 홱 돌려. 네 컷을 2×2로 배치하고 같은 캐릭터와 밝은 색연필 그림체를 유지해. 말풍선은 비워두고 글자·제목·컷 번호는 넣지 마. 대사는 아이가 종이에 직접 쓸 거야.'},
+{s:B,p:37,pg:180,h:'보는 영상이 아니라 만드는 영상!',tool:'제미나이',set:'제미나이 동영상 만들기 · 해당 기능의 기본 설정',how:'제미나이의 [동영상 만들기] 선택 후',t:'색종이로 만든 작은 초록 공룡이 종이 숲을 천천히 세 걸음 걷다가 빨간 꽃 앞에서 멈추는 짧은 스톱모션 영상을 만들어줘. 카메라는 고정하고 공룡의 모양과 색은 유지해. 실제 사람, 글자, 로고는 넣지 마. 배경음은 작은 종이 바스락 소리만 넣어줘.'},
+{s:B,p:38,pg:185,h:'교과서 내용을 정리한 오디오 오버뷰 만들기',tool:'제미나이',set:'제미나이 노트북 → 스튜디오 → 오디오 오버뷰 · 기본 설정',how:'오디오 오버뷰의 맞춤 지침 칸을 선택한 후',t:'강낭콩 관찰 일지를 바탕으로, 실제로 기록한 내용과 아직 알 수 없는 내용을 구분해. 5일 동안의 키 변화와 물의 양을 원인으로 단정할 수 없는 이유를 쉬운 말로 설명해. 마지막에는 가족이 다음 관찰에서 직접 확인할 질문 하나만 남겨.'},
+{s:B,p:39,pg:189,h:'제미나이 노트북으로 퀴즈 만들기',tool:'제미나이',set:'제미나이 노트북 → 스튜디오 → 퀴즈 · 기본 설정',how:'제미나이 노트북의 [퀴즈] 주제 칸에',t:'가상의 강낭콩 관찰 기록에서 사실과 추측을 구분하는 쉬운 한국어 퀴즈를 3문항 만들어줘. 첫날과 마지막 날의 높이 차이, 측정하지 않은 조건, 이 기록만으로 말할 수 없는 결론을 다뤄줘. 문항과 해설은 평어로 써줘. 원문에 없는 사실을 정답으로 만들지 마.'},
+{s:B,p:40,pg:192,h:'할머니께 보여드리기',tool:'Codex',set:'포인트 33의 Codex 작업을 이어 열기 · 현재 기본 모델 · 기본 깊이',t:'우리가 만든 게임 첫 화면에 ‘만든 사람: 공룡대장’이라는 별명만 넣어줘. 실명·나이·연락처를 입력받는 기능은 빼줘. 지금은 내 컴퓨터에서만 실행할 거야. 공유 링크를 지어내지 마.'},
+{s:B,p:41,pg:197,h:'가상의 과일 가게 사장님과 대화하기',tool:'챗GPT',set:'챗GPT Chat의 Voice · 음성 기능 기본 설정',t:'가상의 과일 가게 주인 역할로 음성 시장 놀이를 해줘. 보호자인 내가 아이가 고른 주문을 전달할게. 예산은 2,000원이고 사과는 500원, 바나나는 1,000원, 수박은 3,000원이야. 가격을 바꾸지 마. 한 번에 두 문장 이내로 말하고 주문을 기다려줘. 예산을 넘으면 부족한 금액을 알려주되 더 사도록 압박하지 마. 주문 변경과 안 사기도 받아줘. 결제 전 수량·합계·거스름돈을 말하고 우리가 종이 돈으로 확인할 때까지 기다려줘. 거래 한 번이 끝나면 놀이를 마쳐줘. 실제 구매나 결제는 하지 마.'},
+{s:B,p:42,pg:203,h:'우리 집 용돈 회의',tool:'Codex',set:'Codex',t:'우리 가족이 쓸 용돈 회의 화면을 만들어줘. 갖고 싶은 것, 목표 금액, 지금까지 모은 돈, 매주 모을 돈을 바꾸면 남은 주 수를 보여줘. 처음에는 블록 장난감, 30,000원, 0원, 1,000원으로 시작해. 매주 1,000원과 매주 2,000원을 눌러 비교하게 해줘. ‘1,000원 모았어’ 버튼을 누르면 지금까지 모은 돈과 진행 막대도 바뀌게 해줘. 남은 금액을 한 주 저금액으로 나눈 뒤 올림하고, 이미 목표를 채웠으면 ‘목표 달성’, 한 주 저금액이 0원이면 ‘매주 모을 돈을 정해 주세요’라고 보여줘. 로그인이나 계좌 연결 없이 이 폴더에서 실행해줘.'},
+{s:B,p:47,pg:225,h:'관찰 기록의 근거로 확인하기',tool:'제미나이',set:'제미나이 노트북의 채팅과 인용 번호 · 기본 설정',how:'포인트 38의 관찰 기록을 넣은 제미나이 노트북에서',t:'첫날부터 마지막 날까지 줄기는 얼마나 자랐어? 물을 많이 줘서 빨리 자랐다고 말해도 될까? 관찰 기록의 근거를 붙여서 짧게 설명해줘.'},
+{s:B,p:48,pg:229,h:'아이가 스스로 AI에게 질문하는 첫걸음',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',how:'아이의 말을 보호자가 전달',t:'나는 아홉 살이고 공룡을 좋아해. 공룡 중에서 제일 이상하게 생긴 공룡을 알려줘. 왜 그렇게 생겼는지도!'},
+{s:B,p:49,pg:235,h:'코덱스에서 손동작 인식하게 만들기',tool:'Codex',set:'챗GPT Codex · 현재 기본 모델 · 기본 깊이',how:'보호자가 Codex에서 입력',t:'노트북 카메라로 손 움직임을 읽어 색칠하는 웹앱을 만들어줘. 먼저 마우스·터치로 꽃 도안에 색칠하는 버전을 만들고 실행해줘. 색 네 개, 붓 굵기, 한 단계 되돌리기, 새 종이, 작품 PNG 저장 버튼을 넣어줘. 다음으로 브라우저 안에서 손가락 위치를 찾는 기능을 붙여줘. 검지 끝을 붓으로 쓰고 엄지와 검지를 모을 때만 그려지게 해줘. 손을 놓치면 즉시 그리기를 멈추고 다시 잡혔을 때 선이 튀지 않게 해줘. 카메라는 시작 버튼을 눌렀을 때만 켜고 끄기 버튼을 넣어줘. 영상은 서버로 보내거나 저장하지 말고, 얼굴 분석·로그인·광고·사용 추적은 넣지 마. 카메라를 허용하지 않아도 마우스·터치로 쓸 수 있게 해줘. 내 컴퓨터에서 실행하고 동작과 데이터 전송 여부를 확인해줘. 실제 카메라로 확인하지 못한 부분은 따로 알려줘.'},
+{s:B,p:50,pg:239,h:'나만의 책을 기획부터 집필까지 모두 내 손으로!',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',how:'아이의 말을 보호자가 전달',t:'내가 이야기를 만들었어. 들어봐. (아이가 줄거리를 말한다) 이 이야기를 더 재미있게 다듬어줘. 근데 주인공이랑 결말은 절대 바꾸지 마. 그건 내가 정한 거야.'},
+{s:B,p:51,pg:243,h:'떨리는 발표를 도와줄 나만의 매니저 만들기',tool:'챗GPT',set:'챗GPT Chat의 Voice · 음성 기능 기본 설정',how:'아이의 말을 보호자가 전달',t:'내일 학교에서 발표해. 지금 내가 발표 연습할 테니까 들어봐. 끝나면 네가 우리 반 친구처럼 궁금한 걸 3개 질문해줘. 너무 어렵게 말고, 초등학생처럼!'},
+{s:B,p:52,pg:247,h:'보는 것보다 재밌는 영상 감독 되기',tool:'챗GPT',set:'챗GPT Chat · 현재 기본 모델 · 낮은 생각 깊이',how:'아이의 말을 보호자가 전달',t:'나는 유튜브에서 장난감 소개하는 영상을 좋아해. 나도 내 장난감 소개하는 영상을 만들고 싶어. 어떤 순서로 찍으면 좋을지 계획을 같이 짜줘. 근데 소개할 장난감은 내가 고를 거야.'},
+{s:B,p:54,pg:257,h:'내가 모르는 것을 알게 하는, 배우는 법 배우기',tool:'챗GPT',set:'챗GPT Chat · 중간(Medium)',how:'아이의 말을 보호자가 전달',t:'나 오늘 구구단 3단을 배웠는데 아직 좀 헷갈려. 내가 어디를 헷갈려하는지 알아볼 수 있는 문제를 딱 3개만 내줘. 답은 바로 알려주지 말고!'},
+{s:B,p:55,pg:261,h:'서로 다른 표현을 만들어보며 안목을 길러요',tool:'챗GPT',set:'챗GPT Chat의 이미지 만들기 · 기본 설정',how:'아이의 말을 보호자가 전달',t:'우주를 나는 고래 그림을 서로 완전히 다른 느낌으로 3개 만들어줘. 내가 제일 좋은 걸 고를 거야.'},
+{s:B,p:60,pg:285,h:'피클로 키즈노트 일정 정리하기',tool:'피클',set:'피클 앱 (카카오로 시작)',t:'첨부한 이미지는 우리 아이 유치원 가정통신문이야. 하단의 일정표를 보고 내 캘린더에 일정을 추가해줘. 매일 입을 옷이 다르니 옷도 넣어줘.'},
+
+{s:A,p:9,r:9,h:'가상 자료로 개인정보 가림 연습',tool:'어떤 AI든',t:'개인정보 가리기를 연습할 가정통신문 예문을 짧게 써줘. 이름·학교·전화번호 자리는 각각 [가상 이름]·[가상 학교]·[가상 번호]라고 표시해줘. 이 예문으로 사람이 직접 가릴 부분을 찾는 연습을 할 거야.'},
+{s:A,p:11,r:11,h:'공식 이용 조건 읽기',tool:'어떤 AI든',t:'아래는 내가 공식 도움말에서 확인한 이용 조건이야: ＿＿. 최소 연령·보호자 동의·보호자가 조작해야 하는 경우로 나누어 정리해줘. 원문에 없는 조건은 추측하지 마. 최종 확인은 내가 공식 페이지에서 할게.'},
+{s:A,p:13,r:13,h:'저녁 반찬 브리핑',tag:'음성 대화',tool:'음성 대화',t:'냉장고에 ＿＿, ＿＿, ＿＿가 있어. ＿＿살 아이가 잘 먹을 만한 저녁 반찬 두 가지만 추천해줘. 조리 시간은 ＿＿분 안쪽으로.'},
+{s:A,p:13,r:13,h:'일주일 일정 정리',tag:'음성 대화',tool:'음성 대화',t:'이번 주 우리 집 일정을 불러줄게. 월요일 ＿＿, 화요일 ＿＿… 겹치는 거 없는지 봐주고, 준비물 챙길 게 있으면 요일별로 알려줘.'},
+{s:A,p:14,r:14,h:'이번 작업의 조건만 전하기',tool:'어떤 AI든',t:'이번 설명은 ＿＿살 아이와 함께 볼 거야. 주제는 ＿＿이고 아이가 이미 아는 것은 ＿＿야. 이 대화에 준 조건만 사용하고, 다른 대화나 개인 메모리에서 정보를 가져오지 마.'},
+{s:A,p:14,r:14,h:'아이 눈높이 번역기',tool:'어떤 AI든',t:'＿＿(어려운 개념)를 ＿＿살 아이한테 설명해야 해. 아이가 좋아하는 ＿＿에 빗대서, 세 문장으로 말해줘.'},
+{s:A,p:15,r:15,h:'가정통신문 3줄 요약',tag:'자료 넣고 묻기',tool:'자료 넣고 묻기',how:'안내문 사진이나 파일을 넣고',t:'엄마가 꼭 해야 할 일, 마감 날짜, 준비물만 뽑아서 세 줄로 정리해줘.'},
+{s:A,p:15,r:15,h:'자료의 빈칸과 충돌 찾기',tag:'자료 넣고 묻기',tool:'자료 넣고 묻기',t:'첨부한 안내문에서 날짜·준비물·비용이 서로 다른 부분을 찾아 표로 정리해줘. 어느 문서의 어느 대목인지 붙이고, 원문에 없는 정보는 ‘확인 필요’라고 써줘.'},
+{s:A,p:17,r:17,h:'화가 치밀 때, 소크라테스',tool:'어떤 AI든',how:'전체 버전은 부록 4',t:'소크라테스의 문답법을 참고한 상상 대화를 해줘. 실제 소크라테스의 말처럼 인용하지 마. 아이가 알림장을 숨긴 걸 알고 내가 소리를 질렀어. 충고나 훈계 대신 내가 놓친 생각을 점검할 질문을 한 번에 하나만 해줘. 세 번 주고받은 뒤에는 대화를 끝내줘.'},
+{s:A,p:18,r:18,h:'조급해질 때, 공자',tool:'어떤 AI든',how:'전체 버전은 부록 4',t:'『논어』의 과유불급이라는 생각을 참고해 내 상황을 돌아볼 짧은 글을 써줘. 다른 아이와 비교하다가 우리 아이에게 공부를 재촉했어. 공자의 실제 발언처럼 새 문장을 지어내지 말고, 지금 상황에 적용한 해석임을 밝혀줘. 내가 아이에게 할 말을 대신 정하지는 마.'},
+{s:A,p:19,r:19,h:'공부 습관이 걱정될 때, 정약용',tool:'어떤 AI든',how:'전체 버전은 부록 4',t:'정약용이 아들들에게 보낸 편지의 독서와 배움에 대한 태도를 참고해, 아홉 살 아이에게 보내는 상상의 편지를 써줘. 실제 편지의 인용은 하지 마. 오래 앉아 있기를 어려워하는 아이를 나무라지 않고 작은 읽기 습관을 응원하는 내용으로, 쉬운 말 여덟 문장 안에 써줘.'},
+{s:A,p:20,r:20,h:'이미 정한 가족 원칙을 카드로',tool:'어떤 AI든',t:'가족이 정한 문장이야: ‘＿＿’. 내용을 바꾸거나 새 규칙을 추가하지 말고, 냉장고에 붙일 A4 약속 카드 한 장으로 배치해줘. 아래에 날짜와 서명을 손으로 쓸 빈칸을 남겨줘.'},
+{s:A,p:21,r:44,h:'미루고 싶은 그 대화, 먼저 연습',tool:'어떤 AI든',t:'부모가 대답을 연습할 가상의 아이 역할을 해줘. 첫 질문은 ‘＿＿’야. 내가 답하면 후속 질문 하나만 하고, 두 번 주고받고 끝내줘. 실제 아이의 반응을 예측하거나 내 양육을 평가하지 마.'},
+{s:A,p:22,r:21,h:'막힌 곳에서 힌트 하나',tool:'어떤 AI든',t:'아이의 질문과 시도는 보호자인 내가 전달할게. 이번에는 답을 먼저 말하지 말고 다음 단계의 힌트 하나만 줘. 아이가 설명을 원하거나 지쳐 하면 계속 되묻지 말고 짧은 설명으로 마무리해줘.'},
+{s:A,p:23,r:22,h:'직접 확인한 뒤 남은 궁금함',tool:'어떤 AI든',t:'함께 관찰한 것은 ＿＿이고, 아직 궁금한 것은 ＿＿야. 확인된 사실을 쉬운 말 세 문장으로 설명해줘. 확실하지 않은 부분은 구분하고 믿을 만한 원자료가 있으면 알려줘.'},
+{s:A,p:24,r:23,h:'세종대왕 역사 역할놀이',tool:'어떤 AI든',how:'전체 버전은 부록 4',t:'세종대왕을 소재로 상상 대화를 해줘. 질문은 보호자인 내가 전달할게. 실제 발언이 아닌 역할놀이라고 먼저 밝혀줘. 확인된 역사적 사실과 상상을 구분하고 기록에 없는 일은 만들지 마. 답은 두세 문장으로 해줘.'},
+{s:A,p:25,r:24,h:'표정 놀이 앱',tag:'말로 코딩',tool:'말로 코딩',t:'가상 캐릭터의 표정과 상황을 바꿔보는 웹앱을 아티팩트로 만들어줘. 감정 버튼에는 다른 마음과 잘 모르겠어도 넣어줘. 선택 뒤 상황을 열고, 같은 표정에 다른 상황을 볼 수 있게 해줘. 정답과 점수는 없고 세 장면 뒤 끝나게 해줘. 실제 사진·카메라·로그인·선택 기록 저장은 쓰지 마.'},
+{s:A,p:26,r:25,h:'오늘 밤 주인공은 너야',tag:'음성 대화',tool:'음성 대화',t:'주인공 별명은 ＿＿이고 배경은 ＿＿야. 아이가 정한 사건은 ＿＿야. 이 조건으로 무섭지 않은 3분 분량의 잠자리 동화를 써줘. 마지막 선택 직전에서 멈춰줘. 결말은 아이가 이어갈 거야.'},
+{s:A,p:27,r:26,h:'독후감, 말부터 쏟아내기',tool:'어떤 AI든',how:'★ 생각 먼저, AI는 나중',t:'아이가 『＿＿』를 읽고 방금 자기 생각을 말했어: ‘＿＿’. 이 말을 고쳐 쓰지 말고, 아이 생각이 더 자라도록 질문 세 개만 해줘. 글은 아이가 직접 써.'},
+{s:A,p:28,r:27,h:'공룡으로 배우는 영어',tag:'음성 대화',tool:'음성 대화',t:'보호자인 내가 아이의 말을 전달하고 함께 따라 할게. 아이가 좋아하는 ＿＿를 주제로 아주 쉬운 영어 문장을 하나 말하고 우리말 뜻을 덧붙여줘. 어려워하면 더 짧게 바꿔줘. 실제 친구라고 소개하지 마.'},
+{s:A,p:29,r:28,h:'답 대신 풀이를 묻는 수학 선생님',tool:'어떤 AI든',t:'이 수학 문제를 아이가 물어볼 거야: ‘＿＿’. 절대 답을 알려주지 말고, ‘어디까지 해봤어?’부터 시작해서 한 단계씩만 힌트를 줘.'},
+{s:A,p:30,r:29,h:'“이건 왜 그래?”를 실험으로',tag:'카메라로 보여주기',tool:'카메라로 보여주기',how:'카메라로 비추며',t:'지금 보이는 이 ＿＿에 대해 ＿＿살 아이가 궁금해해. 뭐가 보이는지 설명해 주고, 집에 있는 것으로 해볼 수 있는 안전한 실험 하나를 제안해줘.'},
+{s:A,p:31,r:30,h:'뉴스 눈높이 번역',tool:'어떤 AI든',t:'오늘 뉴스에서 ＿＿ 이야기가 나왔는데 아이가 ‘그게 뭐야?’라고 물었어. ＿＿살 눈높이로, 무섭지 않게, 우리 동네 이야기에 빗대서 설명해줘.'},
+{s:A,p:33,r:32,h:'게임 하지 말고 만들자',tag:'말로 코딩',tool:'말로 코딩',t:'＿＿살 아이와 함께 간단한 게임을 만들고 싶어. 아이의 아이디어는 이래: ‘＿＿가 나오고, ＿＿하면 점수를 얻는 게임’. 광고 없고 폭력 없는, 브라우저에서 바로 되는 게임으로 만들어줘.'},
+{s:A,p:34,r:33,h:'아이가 구상한 장면 그리기',tag:'그림 만들기',tool:'그림 만들기',t:'아이가 정한 그림책 장면이야: ‘＿＿’. 주인공의 모습은 ＿＿, 배경은 ＿＿, 그림체는 ＿＿야. 이 장면을 그림으로 만들어줘. 사건·등장인물·결말은 추가하지 마.'},
+{s:A,p:35,r:34,h:'우리 가족 노래',tool:'어떤 AI든',t:'우리 가족은 ＿＿, ＿＿, ＿＿ 이렇게 ＿＿명이야. 가족끼리만 아는 이야기(＿＿)를 넣어서, ＿＿ 분위기(예: 신나는, 잔잔한)의 노래 가사를 만들어줘. 후렴은 아이가 따라 부르기 쉽게.'},
+{s:A,p:36,r:35,h:'빈 말풍선 네 컷 만화',tag:'그림 만들기',tool:'그림 만들기',t:'아이가 정한 네 컷이야. 1컷 ＿＿, 2컷 ＿＿, 3컷 ＿＿, 4컷 ＿＿. 같은 캐릭터와 그림체로 2×2 네 컷을 그려줘. 말풍선은 비워두고 글자는 넣지 마. 대사는 아이가 직접 쓸 거야.'},
+{s:A,p:38,r:37,h:'교과서가 라디오처럼',tag:'소리로 듣기',tool:'소리로 듣기',how:'교과서·학습 자료를 넣고',t:'이 내용을 ＿＿살 아이가 등굣길에 들을 수 있게, 두 사람이 수다 떨듯 쉽고 재미있게 이야기하는 오디오로 만들어줘.'},
+{s:A,p:39,r:38,h:'금요일 밤 가족 퀴즈쇼',tool:'어떤 AI든',t:'이번 주에 아이가 배운 내용이야: ＿＿, ＿＿. 가족 퀴즈쇼용 문제 10개를 만들어줘. 쉬운 것 5개, 보통 3개, 어른도 헷갈릴 것 2개. 정답과 ‘오~’ 소리 나올 설명도 함께.'},
+{s:A,p:41,r:40,h:'음성 시장 놀이',tag:'음성 대화',tool:'음성 대화',t:'가상의 과일 가게 주인이 되어줘. 보호자인 내가 아이의 주문을 전달할게. 예산은 2,000원, 사과는 500원, 바나나는 1,000원, 수박은 3,000원이야. 가격을 바꾸지 말고 한 번에 두 문장 이내로 말해줘. 주문 변경과 안 사기도 받아줘. 합계와 거스름돈은 우리가 종이 돈으로 확인하게 기다려줘. 거래 한 번이 끝나면 마쳐줘.'},
+{s:A,p:42,r:41,h:'합의한 용돈 기록표',tool:'어떤 AI든',t:'가족회의에서 정한 항목은 받은 돈·쓴 돈·모은 돈이야. 한 주 기록표를 만들어줘. 금액과 지출 이유는 빈칸으로 남기고, 계산이나 평가를 대신하지 마.'},
+{s:A,p:44,r:43,h:'작동 원리 확인',tool:'어떤 AI든',t:'대화형 AI가 문장을 만드는 과정을 초등학생이 이해할 말로 네 문장 안에 설명해줘. 기계가 실제 감정을 느낀다고 표현하지 마. 마음의 뜻에 관한 토론은 가족이 따로 할 거야.'},
+{s:A,p:47,r:47,h:'믿기 전에 세 번 묻기',tool:'어떤 AI든',how:'아이의 말을 보호자가 전달',t:'방금 네가(AI가) 알려준 ‘＿＿’, 진짜인지 확인하고 싶어. 어디서 찾아보면 좋을지 두 군데 알려줘. 그리고 네가 틀렸을 수도 있는 부분이 있으면 솔직하게 말해줘.'},
+{s:A,p:48,r:48,h:'아이의 첫 프롬프트 틀',tool:'어떤 AI든',t:'나는 ＿＿살이고 ＿＿를 좋아해. 나는 지금 ＿＿가 궁금해/＿＿를 만들고 싶어. 답을 다 알려주지 말고, 내가 생각할 수 있게 도와줘.'},
+{s:A,p:49,r:49,h:'손끝 색칠 앱',tag:'말로 코딩',tool:'말로 코딩',t:'Codex로 꽃 색칠 웹앱을 만들고 내 컴퓨터에서 실행해줘. 먼저 마우스·터치로 색칠되게 만든 뒤 카메라로 손가락 위치를 읽게 확장해줘. 엄지와 검지를 모을 때만 그려지고 손을 놓치면 멈추게 해줘. 색 네 개, 되돌리기, 작품 저장, 카메라 시작·끄기를 넣어줘. 영상은 기기 안에서 처리하고 저장하거나 전송하지 마. 자세한 조건은 포인트 49처럼 확인해줘.'},
+{s:A,p:50,r:50,h:'내 이야기는 남기고 오탈자만',tool:'어떤 AI든',t:'내가 쓴 글이야: ‘＿＿’. 사건·주인공·결말·말투를 바꾸지 말고 오탈자 후보만 짚어줘. 바꾸기 전과 후를 보여줘. 어떤 수정을 받아들일지는 내가 정할게.'},
+{s:A,p:51,r:51,h:'발표 전날 밤, 예상 질문 청중',tool:'어떤 AI든',t:'내일 학교에서 ‘＿＿’를 발표해. 지금부터 내가 발표 연습을 할 테니, 너는 우리 반 친구들이 되어서 들어줘. 끝나면 친구들이 궁금해할 질문 세 개를 해줘.'},
+{s:A,p:53,r:53,h:'아이가 쓴 작품 설명 배치하기',tool:'어떤 AI든',t:'작품 제목과 설명은 내가 썼어: ＿＿. 문장은 고치지 말고 한 장짜리 작품 목록으로 정리해줘. 작품 이미지와 만든 날짜를 넣을 빈칸을 남겨줘.'},
+{s:A,p:54,r:54,h:'배우는 법을 배우는 대화',tool:'어떤 AI든',t:'오늘 나는 ＿＿를 배웠어. 내가 진짜 이해했는지 확인하고 싶으니까, 나한테 퀴즈 세 개를 내줘. 내가 틀리면 답을 알려주지 말고 다시 생각할 기회를 줘.'},
+{s:A,p:59,r:59,h:'직접 쓸 관찰 기록지',tool:'어떤 AI든',t:'아이와 직접 해본 활동을 기록할 빈 양식을 만들어줘. 항목은 날짜·해본 것·재미있던 순간·다시 해보고 싶은 것 네 가지야. 예시 답이나 성향 분석은 넣지 마. 내용은 가족이 직접 적을 거야.'}
+];
+D.forEach((d,i)=>{d.id=i;d.part=d.p<=21?1:d.p<=45?2:3});
+const DOORS={
+ 1:{t:'아이 몰래, 엄마 먼저',d:'아이에게 보여주기 전, 엄마가 먼저 손에 익혀요.',img:'P1'},
+ 2:{t:'오늘 저녁, 아이 옆에 앉아서',d:'이제 아이와 함께. 우리 집 규칙과 방법을 찾아요.',img:'P2'},
+ 3:{t:'이제 운전대는 아이에게',d:'생각 먼저, AI 나중. 이제 맡겨도 잘할 거예요.',img:'P3'}
+};
+const FEAT=[
+ ['대화하기','prompt'],['음성 대화','voice'],['자료 넣고 묻기','docask'],['그림 만들기','draw'],
+ ['말로 코딩','code'],['소리로 듣기','listen'],['카메라로 보여주기','camera'],['일 맡기기','delegate'],
+ ['노래 만들기','song'],['영상 만들기','video']
+];
+const ICON=Object.fromEntries(FEAT);
+function feat(d){
+  if(d.tag) return d.tag;
+  const s=(d.set||'')+' '+(d.tool||'')+' '+(d.how||'');
+  if(/Voice|음성/.test(s)) return '음성 대화';
+  if(/동영상/.test(s)) return '영상 만들기';
+  if(/음악/.test(s)) return '노래 만들기';
+  if(/오디오/.test(s)) return '소리로 듣기';
+  if(/Codex|아티팩트/.test(s)) return '말로 코딩';
+  if(/이미지|마크업/.test(s)) return '그림 만들기';
+  if(/Work/.test(s)) return '일 맡기기';
+  if(/노트북|피클|첨부/.test(s)) return '자료 넣고 묻기';
+  if(/카메라/.test(s)) return '카메라로 보여주기';
+  return '대화하기';
+}
+D.forEach(d=>{
+  d.f=feat(d);
+  d.kid=/아이의 말을 보호자가 전달/.test(d.how||'')||/^나는 /.test(d.t);
+  d.pc=/Codex|Work/.test((d.set||'')+(d.tool||'')+d.t);
+});
+const st={q:'',src:'전체',f:'전체'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=(s,q)=>{let h=esc(s);if(q){const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(e,'gi'),m=>`<mark>${m}</mark>`)}return h};
+$('sTotal').textContent=D.length;
+
+const match=d=>{
+  if(st.src!=='전체'&&d.s!==st.src) return false;
+  if(st.f!=='전체'&&d.f!==st.f) return false;
+  const q=st.q.trim(); if(!q) return true;
+  if(/^\d+$/.test(q)) return d.p===+q;
+  return (d.h+' '+d.t+' '+(TITLES[d.p]||'')+' '+d.f+' '+(d.tool||'')).includes(q);
+};
+function drawChips(){
+  const base=D.filter(d=>st.src==='전체'||d.s===st.src);
+  const cnt={};base.forEach(d=>cnt[d.f]=(cnt[d.f]||0)+1);
+  $('chips').innerHTML=`<button class="chip all" data-f="전체" aria-pressed="${st.f==='전체'}">전체 <span class="n">${base.length}</span></button>`+
+   FEAT.filter(([n])=>cnt[n]).map(([n,i])=>`<button class="chip" data-f="${n}" aria-pressed="${st.f===n}"><img src="img/${i}.webp" alt="">${n} <span class="n">${cnt[n]}</span></button>`).join('');
+}
+let shown=[];
+function render(){
+  const L=D.filter(match); shown=[];
+  const q=st.q.trim();
+  $('boardEl').innerHTML=[1,2,3].map(p=>{
+    const items=L.filter(d=>d.part===p).sort((a,b)=>a.p-b.p||(a.s<b.s?-1:1));
+    shown.push(...items);
+    const dr=DOORS[p];
+    return `<section class="sec" id="col${p}" aria-labelledby="h${p}">
+      <div class="door"><div class="door-txt"><div class="part">PART</div><div class="num">0${p}</div>
+        <h2 id="h${p}">${dr.t}</h2><p>${dr.d}</p><span class="count">프롬프트 ${items.length}개</span></div>
+        <img src="img/${dr.img}.webp" alt="" loading="lazy"></div>
+      <div class="grid">${items.length?items.map(d=>`<button class="card" data-id="${d.id}">
+        <div class="card-top"><div class="meta"><span class="pt">P${d.p}</span><span class="src">${d.s==='본문'?'본문 '+d.pg+'쪽':'부록'}</span>${d.kid?'<span class="badge kid">아이가 직접</span>':''}${d.pc?'<span class="badge pc">PC</span>':''}</div><img src="img/${ICON[d.f]}.webp" alt="" loading="lazy"></div>
+        <h3>${hl(d.h,q)}</h3>
+        <div class="foot"><span>${d.f}</span><span class="go">보고 복사 →</span></div></button>`).join(''):'<div class="empty">이 파트에는 맞는 프롬프트가 없어요</div>'}</div>
+    </section>`}).join('');
+  $('tabs').innerHTML=[1,2,3].map(p=>`<button data-p="${p}">PART ${p} · ${L.filter(d=>d.part===p).length}</button>`).join('');
+}
+drawChips();render();
+
+$('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+document.querySelector('.who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.src=b.dataset.src;st.f='전체';document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawChips();render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.f=b.dataset.f;drawChips();render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('col'+b.dataset.p).scrollIntoView({behavior:'smooth',block:'start'})});
+
+let cur=null;
+function open(id){
+  const d=D[id];cur=id;
+  $('dImg').src=`img/${ICON[d.f]}.webp`;
+  $('dMeta').innerHTML=`<span class="pt">PART ${d.part} · 포인트 ${d.p}</span><span class="src">${d.s==='본문'?'본문 '+d.pg+'쪽':'부록 1'}</span>${d.kid?'<span class="badge kid">아이가 직접</span>':''}`;
+  $('dTitle').textContent=d.h;
+  const rows=[['포인트',TITLES[d.p]?`${d.p}. ${TITLES[d.p]}`:String(d.p)],['기능',d.f],['도구',d.set||d.tool],['입력 전',d.how]].filter(r=>r[1]);
+  $('dInfo').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+  $('dPrompt').innerHTML=esc(d.t).replace(/＿＿/g,'<span class="blank">＿＿</span>');
+  $('dCopy').textContent='프롬프트 복사';$('dCopy').classList.remove('done');
+  if(!$('dlg').open) $('dlg').showModal();
+}
+function step(k){const i=shown.findIndex(d=>d.id===cur);const n=shown[(i+k+shown.length)%shown.length];if(n)open(n.id)}
+$('boardEl').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.id)});
+$('dClose').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dPrev').onclick=()=>step(-1);$('dNext').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+async function copy(btn,text){try{await navigator.clipboard.writeText(text)}catch(err){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}btn.textContent='복사됐어요 ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=btn.id==='copyFormula'?'공식 복사':'프롬프트 복사';btn.classList.remove('done')},1800)}
+$('dCopy').onclick=()=>copy($('dCopy'),D[cur].t);
+$('copyFormula').onclick=()=>copy($('copyFormula'),$('formulaText').textContent.replace(/^“|”$/g,''));
+</script>
+</body>
+</html>
